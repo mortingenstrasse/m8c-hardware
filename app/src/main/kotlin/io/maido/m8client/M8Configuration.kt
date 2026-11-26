@@ -9,7 +9,7 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 
 
-class M8Configuration(context: Context) {
+class M8Configuration(private val context: Context) {
 
     companion object {
         private const val TAG = "M8Configuration"
@@ -30,7 +30,7 @@ class M8Configuration(context: Context) {
         configuration.forEach(this::set)
         ByteArrayOutputStream().use { output ->
             configFile.store(output)
-            copyFile(CONFIG_FILE_NAME, ByteArrayInputStream(output.toByteArray()))
+            copyFile(context, CONFIG_FILE_NAME, ByteArrayInputStream(output.toByteArray()))
         }
     }
 }

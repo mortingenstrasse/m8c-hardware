@@ -34,7 +34,7 @@ class M8SDLActivity : SDLActivity() {
 
     companion object {
         private const val TAG = "M8SDLActivity"
-        private const val ACTION_USB_PERMISSION = "io.maido.m8client.USB_PERMISSION"
+        private const val ACTION_USB_PERMISSION = BuildConfig.APPLICATION_ID + ".USB_PERMISSION"
 
         fun startM8SDLActivity(context: Context) {
             val sdlActivity = Intent(context, M8SDLActivity::class.java)
