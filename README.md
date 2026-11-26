@@ -1,4 +1,8 @@
-# m8c for Android
+# M8C Hardware for Android
+
+Unofficial fork of [m8c-android](https://github.com/v3rm0n/m8c-android) featuring a portrait control surface inspired by the M8 hardware, with large tactile-looking keys, printed function labels, and pressed-state feedback. The original M8 firmware, USB audio transport, and gamepad support are unchanged. The app installs separately from the original M8C.
+
+Download **M8C-Hardware.apk** from the Releases page. The hardware layout is enabled by default; switch it off in settings to use the original layout. This is an experimental build and requires a Teensy 4.1 running M8 Headless or an M8 device.
 
 ![build](https://github.com/v3rm0n/m8c-android/actions/workflows/release.yml/badge.svg)
 

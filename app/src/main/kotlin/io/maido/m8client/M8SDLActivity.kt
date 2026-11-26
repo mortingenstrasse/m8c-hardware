@@ -285,19 +285,23 @@ class M8SDLActivity : SDLActivity() {
 
     override fun setContentView(view: View) {
         val mainLayout = FrameLayout(this)
-        val m8Layout = layoutInflater.inflate(R.layout.m8, mainLayout, true)
         val generalPreferences = GeneralSettings.getGeneralPreferences(this)
-        if (generalPreferences.showButtons) {
-            val layout =
-                if (generalPreferences.useNewLayout) R.layout.buttons_alt else R.layout.buttons
-            val buttons = layoutInflater.inflate(layout, mainLayout, false)
-            setButtonListeners(buttons)
-            mainLayout.addView(buttons)
+        if (generalPreferences.showButtons && generalPreferences.useNewLayout) {
+            val panel = HardwarePanel(this, view)
+            mainLayout.addView(panel, FrameLayout.LayoutParams(-1, -1))
+            setButtonListeners(panel)
         } else {
-            setButtonListeners(m8Layout)
+            val m8Layout = layoutInflater.inflate(R.layout.m8, mainLayout, true)
+            if (generalPreferences.showButtons) {
+                val buttons = layoutInflater.inflate(R.layout.buttons, mainLayout, false)
+                setButtonListeners(buttons)
+                mainLayout.addView(buttons)
+            } else {
+                setButtonListeners(m8Layout)
+            }
+            val screen = mainLayout.findViewById<ViewGroup>(R.id.screen)
+            screen.addView(view)
         }
-        val screen = mainLayout.findViewById<ViewGroup>(R.id.screen)
-        screen.addView(view)
         if (generalPreferences.touchCcEnabled) {
             screenMidiListener = M8ScreenTouchListener(
                 generalPreferences.touchCcChannel - 1,

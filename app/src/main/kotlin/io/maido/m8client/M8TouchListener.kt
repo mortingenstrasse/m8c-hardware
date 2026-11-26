@@ -10,6 +10,7 @@ import android.view.MotionEvent.ACTION_DOWN
 import android.view.MotionEvent.ACTION_POINTER_DOWN
 import android.view.MotionEvent.ACTION_POINTER_UP
 import android.view.MotionEvent.ACTION_UP
+import android.view.MotionEvent.ACTION_CANCEL
 import android.view.View
 import android.view.View.OnTouchListener
 
@@ -61,7 +62,7 @@ internal class M8TouchListener(
                     }
                 }
 
-                ACTION_UP, ACTION_POINTER_UP -> {
+                ACTION_UP, ACTION_POINTER_UP, ACTION_CANCEL -> {
                     keyState = keyState and key.code.inv()
                     Log.d(TAG, "Sending key up $key as $keyState")
                     sendClickEvent(keyState.toChar())
@@ -75,15 +76,18 @@ internal class M8TouchListener(
         handleTouch(key, motionEvent.actionMasked)
         when (motionEvent.actionMasked) {
             ACTION_DOWN, ACTION_POINTER_DOWN -> {
+                view.isPressed = true
                 view.performHapticFeedback(VIRTUAL_KEY, FLAG_IGNORE_VIEW_SETTING)
             }
 
             ACTION_UP, ACTION_POINTER_UP -> {
+                view.isPressed = false
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
                     view.performHapticFeedback(VIRTUAL_KEY_RELEASE, FLAG_IGNORE_VIEW_SETTING)
                 }
                 view.performClick()
             }
+            ACTION_CANCEL -> view.isPressed = false
         }
         return true
     }

@@ -15,7 +15,7 @@ android {
     sourceSets.main.java.srcDirs += ['jni/SDL/android-project/app/src/main/java']
 
     defaultConfig {
-        applicationId "io.maido.m8client"
+        applicationId "io.maido.m8client.hardware"
         minSdk 26
         targetSdk 34
         versionCode 1

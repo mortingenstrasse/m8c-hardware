@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">M8C</string>
+    <string name="app_name">M8C Hardware</string>
     <string name="up">Up</string>
     <string name="left">Left</string>
     <string name="right">Right</string>
@@ -69,9 +69,9 @@
     <string name="idle_ms_summary">The delay amount in ms in the main loop, decrease value for faster operation, increase value if too much cpu usage</string>
     <string name="clear_settings">Clear settings</string>
     <string name="version_pref">version_pref</string>
-    <string name="new_button_layout">Use new horizontal button layout</string>
+    <string name="new_button_layout">Hardware-style large buttons</string>
     <string name="new_button_layout_pref">button_layout_pref</string>
-    <string name="new_button_layout_summary">Closer to the real device, uses portrait orientation</string>
+    <string name="new_button_layout_summary">Large labeled M8-style keys, portrait orientation</string>
     <string name="show_onscreen_buttons_summary">Buttons will still be there, but invisible</string>
     <string name="midi_header">MIDI</string>
     <string name="touch_cc_enabled_pref">touch_cc_enabled</string>

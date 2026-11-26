@@ -81,7 +81,7 @@ class GeneralSettings : PreferenceFragmentCompat() {
             val audioGain =
                 preferences.getString(context.getString(R.string.audio_gain_pref), "1.0")!!.toFloat()
             val useNewLayout =
-                preferences.getBoolean(context.getString(R.string.new_button_layout_pref), false)
+                preferences.getBoolean(context.getString(R.string.new_button_layout_pref), true)
             val touchCcEnabled = preferences.getBoolean(context.getString(R.string.touch_cc_enabled_pref), false)
             val touchCcChannel = preferences.getString(context.getString(R.string.touch_cc_channel_pref), "1")!!.toInt()
             val touchCcX = preferences.getString(context.getString(R.string.touch_cc_x_pref), "1")!!.toInt()
